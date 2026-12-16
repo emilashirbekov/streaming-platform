@@ -8,24 +8,25 @@ datasource db {
 }
 
 model User {
-  id              String       @id @default(uuid())
-  email           String       @unique
+  id              String        @id @default(uuid())
+  email           String        @unique
   password        String
-  username        String       @unique
-  displayName     String       @map("display_name")
+  username        String        @unique
+  displayName     String        @map("display_name")
   avatar          String?
   tokens          Token[]
-  isVerified      Boolean      @default(false) @map("is_verified")
-  isEmailVerified Boolean      @default(false) @map("is_email_verified")
-  isTotpEnabled   Boolean      @default(false) @map("is_totp_enabled")
-  totpSecret      String?      @map("totp_secret")
-  isDeactivated   Boolean      @default(false) @map("is_deactivated")
-  deactivatedAt   DateTime?    @map("deactivated_at")
+  isVerified      Boolean       @default(false) @map("is_verified")
+  isEmailVerified Boolean       @default(false) @map("is_email_verified")
+  isTotpEnabled   Boolean       @default(false) @map("is_totp_enabled")
+  totpSecret      String?       @map("totp_secret")
+  isDeactivated   Boolean       @default(false) @map("is_deactivated")
+  deactivatedAt   DateTime?     @map("deactivated_at")
   bio             String?
-  createdAt       DateTime     @default(now()) @map("created_at")
-  updatedAt       DateTime     @updatedAt @map("updated_at")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
   socialLinks     SocialLink[]
   streams         Stream?
+  chatMessage     ChatMessage[]
 
   @@map("users")
 }
@@ -61,6 +62,23 @@ model Category {
   @@map("categories")
 }
 
+model ChatMessage {
+  id String @id @default(uuid())
+
+  text String
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String? @map("user_id")
+
+  stream   Stream? @relation(fields: [streamId], references: [id], onDelete: Cascade)
+  streamId String? @map("stream_id")
+
+  @@map("chat_message")
+}
+
 model Stream {
   id           String  @id @default(uuid())
   title        String  @unique
@@ -70,7 +88,10 @@ model Stream {
   serverUrl String? @map("server_url")
   streamKey String? @map("string_key")
 
-  isLive Boolean @default(false) @map("is_live")
+  isLive                     Boolean @default(false) @map("is_live")
+  isChatEnabled              Boolean @default(false) @map("is_chat_enabled")
+  isChatFollowersOnly        Boolean @default(false) @map("is_chat_followers_only")
+  isChatPremiumFollowersOnly Boolean @default(false) @map("is_chat_premium_followers_only")
 
   createdAt   DateTime     @default(now()) @map("created_at")
   updatedAt   DateTime     @updatedAt @map("updated_at")
@@ -79,6 +100,8 @@ model Stream {
   socialLinks SocialLink[]
   category    Category?    @relation(fields: [categoryId], references: [id])
   categoryId  String?      @map("category_id")
+
+  chatMessage ChatMessage[]
 
   @@map("stream")
 }

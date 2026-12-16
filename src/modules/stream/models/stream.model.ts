@@ -3,6 +3,7 @@ import { Field, ID, ObjectType } from '@nestjs/graphql'
 import { Stream } from '@/generated/prisma'
 import { UserModel } from '@/modules/auth/account/models/user.model'
 import { CategoryModel } from '@/modules/category/model/category.model'
+import { ChatMessagesModel } from '@/modules/chat/models/chat-message.model'
 
 @ObjectType()
 export class StreamModel implements Stream {
@@ -26,6 +27,18 @@ export class StreamModel implements Stream {
 
 	@Field(() => Boolean)
 	isLive: boolean
+
+	@Field(() => Boolean)
+	isChatEnabled: boolean
+
+	@Field(() => Boolean)
+	isChatFollowersOnly: boolean
+
+	@Field(() => Boolean)
+	isChatPremiumFollowersOnly: boolean
+
+	@Field(() => [ChatMessagesModel])
+	chatMessages: ChatMessagesModel
 
 	@Field(() => UserModel)
 	user: UserModel

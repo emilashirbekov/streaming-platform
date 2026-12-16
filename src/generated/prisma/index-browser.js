@@ -158,6 +158,15 @@ exports.Prisma.CategoryScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ChatMessageScalarFieldEnum = {
+  id: 'id',
+  text: 'text',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  userId: 'userId',
+  streamId: 'streamId'
+};
+
 exports.Prisma.StreamScalarFieldEnum = {
   id: 'id',
   title: 'title',
@@ -166,6 +175,9 @@ exports.Prisma.StreamScalarFieldEnum = {
   serverUrl: 'serverUrl',
   streamKey: 'streamKey',
   isLive: 'isLive',
+  isChatEnabled: 'isChatEnabled',
+  isChatFollowersOnly: 'isChatFollowersOnly',
+  isChatPremiumFollowersOnly: 'isChatPremiumFollowersOnly',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   userId: 'userId',
@@ -208,6 +220,7 @@ exports.Prisma.ModelName = {
   User: 'User',
   Token: 'Token',
   Category: 'Category',
+  ChatMessage: 'ChatMessage',
   Stream: 'Stream',
   SocialLink: 'SocialLink'
 };
