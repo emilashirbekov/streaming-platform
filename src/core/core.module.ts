@@ -13,6 +13,7 @@ import { VerificationModule } from '@/modules/auth/verification/verification.mod
 import { CategoryModule } from '@/modules/category/category.module'
 import { ChatModule } from '@/modules/chat/chat.module'
 import { CronModule } from '@/modules/cron/cron.module'
+import { FollowModule } from '@/modules/follow/follow.module'
 import { LivekitModule } from '@/modules/libs/livekit/livekit.module'
 import { MailModule } from '@/modules/libs/mail/mail.module'
 import { IngressModule } from '@/modules/stream/ingress/ingress.module'
@@ -57,7 +58,8 @@ import { RedisModule } from './redis/redis.module'
 		IngressModule,
 		WebhookModule,
 		CategoryModule,
-		ChatModule
+		ChatModule,
+		FollowModule
 	]
 })
 export class CoreModule {}
