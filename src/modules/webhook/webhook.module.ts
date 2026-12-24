@@ -2,12 +2,14 @@ import { MiddlewareConsumer, Module, RequestMethod } from '@nestjs/common'
 
 import { RawBodyMiddleware } from '@/shared/middlewares/raw-body.middleware'
 
+import { NotificationsService } from '../notifications/notifications.service'
+
 import { WebhookController } from './webhook.controller'
 import { WebhookService } from './webhook.service'
 
 @Module({
 	controllers: [WebhookController],
-	providers: [WebhookService]
+	providers: [WebhookService, NotificationsService]
 })
 export class WebhookModule {
 	public configure(consumer: MiddlewareConsumer) {

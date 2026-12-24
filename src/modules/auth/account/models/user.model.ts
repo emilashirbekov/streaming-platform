@@ -28,6 +28,9 @@ export class UserModel implements User {
 	@Field(() => String, { nullable: true })
 	bio: string
 
+	@Field(() => String, { nullable: true })
+	telegramId: string
+
 	@Field(() => Boolean)
 	isEmailVerified: boolean
 

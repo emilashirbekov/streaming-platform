@@ -7,9 +7,14 @@ import {
 import { PrismaService } from '@/core/prisma/prisma.service'
 import { User } from '@/generated/prisma'
 
+import { NotificationsService } from '../notifications/notifications.service'
+
 @Injectable()
 export class FollowService {
-	public constructor(private readonly prismaService: PrismaService) {}
+	public constructor(
+		private readonly prismaService: PrismaService,
+		private readonly notificationService: NotificationsService
+	) {}
 
 	public async findMyFollowers(user: User) {
 		const followers = await this.prismaService.follow.findMany({
@@ -65,12 +70,27 @@ export class FollowService {
 		if (existingFollow)
 			throw new ConflictException('Вы уже подписаны на этот канал')
 
-		await this.prismaService.follow.create({
+		const follow = await this.prismaService.follow.create({
 			data: {
 				followerId: user.id,
 				followingId: channel.id
+			},
+			include: {
+				following: {
+					include: {
+						notificationSettings: true
+					}
+				},
+				follower: true
 			}
 		})
+
+		if (follow.following.notificationSettings.siteNotifications) {
+			await this.notificationService.createNewFollowing(
+				follow.following.id,
+				follow.follower
+			)
+		}
 
 		return true
 	}

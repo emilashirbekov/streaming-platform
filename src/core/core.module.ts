@@ -16,6 +16,7 @@ import { CronModule } from '@/modules/cron/cron.module'
 import { FollowModule } from '@/modules/follow/follow.module'
 import { LivekitModule } from '@/modules/libs/livekit/livekit.module'
 import { MailModule } from '@/modules/libs/mail/mail.module'
+import { NotificationsModule } from '@/modules/notifications/notifications.module'
 import { IngressModule } from '@/modules/stream/ingress/ingress.module'
 import { StreamModule } from '@/modules/stream/stream.module'
 import { WebhookModule } from '@/modules/webhook/webhook.module'
@@ -59,7 +60,8 @@ import { RedisModule } from './redis/redis.module'
 		WebhookModule,
 		CategoryModule,
 		ChatModule,
-		FollowModule
+		FollowModule,
+		NotificationsModule
 	]
 })
 export class CoreModule {}

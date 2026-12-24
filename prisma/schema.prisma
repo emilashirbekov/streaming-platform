@@ -8,29 +8,32 @@ datasource db {
 }
 
 model User {
-  id              String        @id @default(uuid())
-  email           String        @unique
-  password        String
-  username        String        @unique
-  displayName     String        @map("display_name")
-  avatar          String?
-  tokens          Token[]
-  isVerified      Boolean       @default(false) @map("is_verified")
-  isEmailVerified Boolean       @default(false) @map("is_email_verified")
-  isTotpEnabled   Boolean       @default(false) @map("is_totp_enabled")
-  totpSecret      String?       @map("totp_secret")
-  isDeactivated   Boolean       @default(false) @map("is_deactivated")
-  deactivatedAt   DateTime?     @map("deactivated_at")
-  bio             String?
-  createdAt       DateTime      @default(now()) @map("created_at")
-  updatedAt       DateTime      @updatedAt @map("updated_at")
-  socialLinks     SocialLink[]
-  streams         Stream?
-  chatMessage     ChatMessage[]
+  id                   String                @id @default(uuid())
+  email                String                @unique
+  password             String
+  username             String                @unique
+  displayName          String                @map("display_name")
+  avatar               String?
+  tokens               Token[]
+  isVerified           Boolean               @default(false) @map("is_verified")
+  isEmailVerified      Boolean               @default(false) @map("is_email_verified")
+  isTotpEnabled        Boolean               @default(false) @map("is_totp_enabled")
+  totpSecret           String?               @map("totp_secret")
+  isDeactivated        Boolean               @default(false) @map("is_deactivated")
+  deactivatedAt        DateTime?             @map("deactivated_at")
+  bio                  String?
+  createdAt            DateTime              @default(now()) @map("created_at")
+  updatedAt            DateTime              @updatedAt @map("updated_at")
+  telegramId           String?               @default("telegram_id")
+  socialLinks          SocialLink[]
+  streams              Stream?
+  chatMessage          ChatMessage[]
+  notifications        Notification[]
+  notificationSettings NotificationSettings?
 
-  followers  Follow[] @relation(name: "followers")
-  followings Follow[] @relation(name: "followings")
-  follows    Follow[]
+  followers              Follow[] @relation(name: "followers")
+  followings             Follow[] @relation(name: "followings")
+  follows                Follow[]
 
   @@map("users")
 }
@@ -69,6 +72,36 @@ model Token {
   userId String? @map("user_id")
 
   @@map("tokens")
+}
+
+model Notification {
+  id String @id @default(uuid())
+
+  message String
+  type    NotificationType
+  isRead  Boolean          @default(false) @map("is_read")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String   @map("user_id")
+
+  @@map("notifications")
+}
+
+model NotificationSettings {
+  id String @id @default(uuid())
+
+  siteNotifications     Boolean @default(true) @map("site_notifications")
+  telegramNotifications Boolean @default(false) @map("telegram_notifications")
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String @unique @map("user_id")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("notification_settings")
 }
 
 model Category {
@@ -153,6 +186,17 @@ enum TokenType {
   EMAIL_VERIFY
   PASSWORD_RESET
   DEACTIVATE_ACCOUNT
+  TELEGRAM_AUTH
 
   @@map("token_types")
+}
+
+enum NotificationType {
+  STREAM_START
+  NEW_FOLLOWER
+  NEW_SPONSORSHIP
+  ENABLE_TWO_FACTOR
+  VERIFIED_CHANNEL
+
+  @@map("notification_types")
 }

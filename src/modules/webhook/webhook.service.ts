@@ -3,12 +3,14 @@ import { Injectable } from '@nestjs/common'
 import { PrismaService } from '@/core/prisma/prisma.service'
 
 import { LivekitService } from '../libs/livekit/livekit.service'
+import { NotificationsService } from '../notifications/notifications.service'
 
 @Injectable()
 export class WebhookService {
 	public constructor(
 		private readonly prismaService: PrismaService,
-		private readonly liveKitService: LivekitService
+		private readonly liveKitService: LivekitService,
+		private readonly notificationService: NotificationsService
 	) {}
 
 	public async receiveWebHookLiveKit(body: string, authorization: string) {
@@ -19,22 +21,58 @@ export class WebhookService {
 		)
 
 		if (event.event === 'ingress_started') {
-			await this.prismaService.stream.update({
+			const stream = await this.prismaService.stream.update({
 				where: {
 					ingressId: event.ingressInfo.ingressId
 				},
 				data: {
 					isLive: true
+				},
+				include: {
+					user: true
 				}
 			})
+
+			const followers = await this.prismaService.follow.findMany({
+				where: {
+					followingId: stream.user.id,
+					follower: {
+						isDeactivated: false
+					}
+				},
+				include: {
+					follower: {
+						include: {
+							notificationSettings: true
+						}
+					}
+				}
+			})
+
+			for (const follow of followers) {
+				const follower = follow.follower
+
+				if (follower.notificationSettings.siteNotifications) {
+					await this.notificationService.createStreamStart(
+						follower.id,
+						stream.user
+					)
+				}
+			}
 		}
 		if (event.event === 'ingress_ended') {
-			await this.prismaService.stream.update({
+			const stream = await this.prismaService.stream.update({
 				where: {
 					ingressId: event.ingressInfo.ingressId
 				},
 				data: {
 					isLive: false
+				}
+			})
+
+			await this.prismaService.chatMessage.deleteMany({
+				where: {
+					streamId: stream.id
 				}
 			})
 		}
