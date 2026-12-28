@@ -60,6 +60,7 @@
 		"i18n-iso-countries": "^7.14.0",
 		"ioredis": "^6.0.0",
 		"livekit-server-sdk": "1.2.7",
+		"nestjs-telegraf": "^2.10.0",
 		"nodemailer": "^10.6.0",
 		"otpauth": "^9.6.0",
 		"pg": "^8.23.1",
@@ -72,6 +73,7 @@
 		"reflect-metadata": "^0.2.0",
 		"rxjs": "^7.8.1",
 		"sharp": "^0.35.5",
+		"telegraf": "^4.16.3",
 		"temporal-polyfill": "^1.0.6",
 		"uuid": "^14.0.3"
 	},
