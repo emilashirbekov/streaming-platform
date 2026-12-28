@@ -15,8 +15,10 @@
     "dotenv": "^18.0.10",
     "graphql": "^17.1.0",
     "next": "16.5.3",
+    "next-intl": "^4.17.5",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
     "@graphql-codegen/cli": "^8.0.0",
